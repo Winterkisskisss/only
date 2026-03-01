@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Journey ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;600&display=swap');
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Kanit', sans-serif;
+            background: #fff5f7;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        .container {
+            width: 95%; max-width: 900px;
+            background: white; border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 2px solid #ff4d6d;
+            overflow: hidden; position: relative;
+            min-height: 550px;
+        }
+
+        /* --- หน้าที่ 1-3 (เหมือนเดิม) --- */
+        #page1 { display: flex; min-height: 550px; }
+        #page2, #page3, #page4, #page5 { display: none; text-align: center; padding: 60px 20px; animation: fadeIn 0.5s; }
+        
+        .photo-side { flex: 1.2; border-right: 2px solid #ff4d6d; }
+        .photo-side img { width: 100%; height: 100%; object-fit: cover; }
+        .keypad-side { flex: 1; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .header-tag { background: #ff4d6d; color: white; padding: 10px 25px; border-radius: 50px; font-size: 20px; font-weight: 600; }
+        .pass-dots { font-size: 40px; color: #ff4d6d; height: 50px; letter-spacing: 12px; margin: 15px 0; }
+        .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+        .key { background: #ff4d6d; color: white; border: none; height: 55px; border-radius: 20px; font-size: 22px; cursor: pointer; }
+
+        /* --- หน้าที่ 4: ดอกไม้ + จดหมาย --- */
+        .flower-img { width: 250px; margin: 10px auto; animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        
+        .envelope-box {
+            margin-top: 20px;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.3s;
+            animation: bounce 2s infinite;
+        }
+        .envelope-box:hover { transform: scale(1.1); }
+        .env-icon { font-size: 60px; }
+
+        /* --- หน้าที่ 5: จดหมายรัก (หน้าสุดท้าย) --- */
+        .letter-content {
+            background: #fffaf0;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px dashed #ff4d6d;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+            line-height: 1.8;
+            color: #555;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popUp { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        
+        /* ปุ่มสไตล์ในรูป */
+        .btn-next-nav { position: absolute; top: 30px; right: 30px; background: #ff758f; color: white; border: none; padding: 10px 25px; border-radius: 50px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="page1">
+            <div class="photo-side"><img src="https://img2.pic.in.th/IMG_20240614_215833_prev_ui.png"></div>
+            <div class="keypad-side">
+                <div class="header-tag">Enter Your Password</div>
+                <p class="hint-text">คำใบ้รหัสผ่าน : วันครบรอบวันอะไรนะน้อง?</p>
+                <div class="pass-dots" id="dot-display"></div>
+                <div class="keypad-grid">
+                    <button class="key" onclick="tap(1)">1</button><button class="key" onclick="tap(2)">2</button><button class="key" onclick="tap(3)">3</button>
+                    <button class="key" onclick="tap(4)">4</button><button class="key" onclick="tap(5)">5</button><button class="key" onclick="tap(6)">6</button>
+                    <button class="key" onclick="tap(7)">7</button><button class="key" onclick="tap(8)">8</button><button class="key" onclick="tap(9)">9</button>
+                    <button class="key" style="background:#ff758f" onclick="clearAll()">*</button><button class="key" onclick="tap(0)">0</button><button class="key" style="background:#ff758f" onclick="check()">#</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page2">
+            <button class="btn-next-nav" onclick="goPage(3)">Next >></button>
+            <div style="font-size: 70px;">💖</div>
+            <div style="background: #ff758f; color: white; padding: 10px 40px; border-radius: 50px; display: inline-block; font-size: 28px; margin: 20px 0;">รหัสผ่านถูกต้อง</div>
+            <p style="font-size: 36px; font-weight: 600;">เอ็งก็เก่งนี่หว่าน้องรักพี่</p>
+        </div>
+
+        <div id="page3">
+            <div style="font-size: 100px;">😉</div>
+            <h1 style="font-size: 50px;">HEY BABE?</h1>
+            <p>รักฉันหรือเปล่า?</p>
+            <div style="position: relative; height: 100px; margin-top: 20px;">
+                <button onclick="goPage(4)" style="background:#ff4d6d; color:white; border:none; width:80px; height:80px; border-radius:50%; font-size:40px; cursor:pointer;">❤️</button>
+                <button id="noBtn" onmouseover="moveNo()" style="background:#eee; color:#999; border:none; width:80px; height:80px; border-radius:50%; font-size:40px; cursor:pointer; position:absolute;">❌</button>
+            </div>
+        </div>
+
+        <div id="page4">
+            <h2 style="color: #ff4d6d; font-size: 32px;">ฉันรักเธอมากกกกกกกก</h2>
+            <img class="flower-img" src="https://img2.pic.in.th/png-clipart-garden-roses-flower-bouquet-blume-floral-design-flower-removebg-preview.png">
+            <p>มีจดหมายมาส่งให้คนสวยด้วยแหละ...</p>
+            <div class="envelope-box" onclick="goPage(5)">
+                <div class="env-icon">📩</div>
+                <p style="margin:0; font-weight:600; color:#ff4d6d;">คลิกเปิดจดหมาย</p>
+            </div>
+        </div>
+
+        <div id="page5">
+            <h2 style="color:#ff4d6d;">ถึง... คนหมาของอ้าย</h2>
+            <div class="letter-content">
+                ขอบคุณที่เข้ามาเป็นเรื่องราวดีๆ ในชีวิตฉันนะ <br>
+                ตั้งแต่วันแรกจนถึงวันนี้ ฉันมีความสุขมากๆ เลย <br>
+                เอ็งก็ดูแลพี่ไปนานๆละกันน้อง และต้องน่ารักแบบนี้ไปนานๆ <br>
+                รักนะจุ๊บบุจุ๊บบุ [Suphattra Bunsim] ❤️✨
+            </div>
+            <button class="btn-next-nav" style="position:static; margin-top:30px;" onclick="location.reload()">ย้อนกลับไปหน้าแรก</button>
+        </div>
+    </div>
+
+    <script>
+        let input = "";
+        const PASS = "200723"; // ตั้งรหัส 6 หลักของคุณ
+
+        function tap(n) { if(input.length < 6) { input += n; updateDots(); } if(input.length === 6) setTimeout(check, 300); }
+        function updateDots() { document.getElementById('dot-display').innerText = "•".repeat(input.length); }
+        function clearAll() { input = ""; updateDots(); }
+        
+        function check() {
+            if(input === PASS) goPage(2);
+            else { alert("รหัสผิดแล้วไอหมาเอ<3"); clearAll(); }
+        }
+
+        function goPage(n) {
+            document.querySelectorAll('.container > div').forEach(div => div.style.display = 'none');
+            const target = document.getElementById('page' + n);
+            target.style.display = (n === 1) ? 'flex' : 'block';
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 100 - 50;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+    </script>
+</body>
+</html>
